@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nouveaux billets : l’Europe s’efface</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,900&family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f4f0e8;
+    --accent: #c8102e;
+    --mid: #6b6b6b;
+    --rule: #1a1a1a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* ─── MASTHEAD ─── */
+  .masthead {
+    border-top: 6px solid var(--rule);
+    border-bottom: 2px solid var(--rule);
+    padding: 18px 48px 14px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .masthead-pub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+  .masthead-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    text-align: center;
+    flex: 1;
+  }
+  .masthead-title span {
+    color: var(--accent);
+  }
+  .masthead-date {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-align: right;
+  }
+
+  /* ─── RUBRIQUE BAR ─── */
+  .rubrique {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 6px 48px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    display: flex;
+    gap: 32px;
+  }
+  .rubrique span { color: var(--accent); }
+
+  /* ─── HERO ─── */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 60vh;
+    border-bottom: 2px solid var(--rule);
+  }
+  .hero-text {
+    padding: 48px 48px 48px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid #ccc;
+  }
+  .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 3.5vw, 52px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+  .headline em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .deck {
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.65;
+    color: #2a2a2a;
+    max-width: 520px;
+    border-left: 3px solid var(--accent);
+    padding-left: 16px;
+    margin-bottom: 24px;
+  }
+  .byline {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+  .hero-img {
+    overflow: hidden;
+    position: relative;
+  }
+  .hero-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(20%) contrast(1.05);
+    display: block;
+  }
+  .hero-img .caption {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(0,0,0,0.72);
+    color: rgba(255,255,255,0.8);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    padding: 8px 14px;
+    text-transform: uppercase;
+  }
+
+  /* ─── RULE ─── */
+  hr.section {
+    border: none;
+    border-top: 1px solid #bbb;
+    margin: 0 48px;
+  }
+  hr.thick {
+    border: none;
+    border-top: 2px solid var(--rule);
+    margin: 0;
+  }
+
+  /* ─── PULL QUOTE FULL WIDTH ─── */
+  .pullquote-full {
+    padding: 40px 80px;
+    text-align: center;
+    border-bottom: 1px solid #ccc;
+  }
+  .pullquote-full blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(18px, 2.5vw, 28px);
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--ink);
+    max-width: 800px;
+    margin: 0 auto;
+    border-left: 4px solid var(--accent);
+    padding-left: 28px;
+    text-align: left;
+  }
+  .pullquote-full blockquote strong {
+    color: var(--accent);
+    font-style: normal;
+  }
+
+  /* ─── 3-COL BODY ─── */
+  .body-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    padding: 0 48px;
+    border-bottom: 1px solid #ccc;
+  }
+  .col {
+    padding: 36px 28px;
+    border-right: 1px solid #ccc;
+  }
+  .col:last-child { border-right: none; }
+  .col h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--ink);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .col h3 span { color: var(--accent); }
+  .col p {
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: #222;
+    margin-bottom: 12px;
+  }
+
+  /* ─── PHOTO STRIP ─── */
+  .photo-strip {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    height: 340px;
+    border-bottom: 2px solid var(--rule);
+  }
+  .photo-strip .photo {
+    overflow: hidden;
+    position: relative;
+  }
+  .photo-strip .photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  .photo-strip .photo:hover img { transform: scale(1.03); }
+  .photo-strip .photo .caption {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(0,0,0,0.65);
+    color: rgba(255,255,255,0.85);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 8.5px;
+    letter-spacing: 0.1em;
+    padding: 6px 10px;
+    text-transform: uppercase;
+  }
+  .photo-strip .photo + .photo {
+    border-left: 2px solid var(--rule);
+  }
+
+  /* ─── MAP SECTION ─── */
+  .map-section {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    border-bottom: 2px solid var(--rule);
+  }
+  .map-text {
+    padding: 40px 40px;
+    border-right: 1px solid #ccc;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .map-text .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+  .map-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 2.5vw, 32px);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .map-text p {
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: #2a2a2a;
+    margin-bottom: 10px;
+  }
+  .map-img {
+    overflow: hidden;
+  }
+  .map-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    background: #fff;
+    padding: 16px;
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    border-top: 4px solid var(--rule);
+    padding: 20px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .footer-left {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .footer-left span { color: var(--accent); }
+  .footer-right {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #888;
+  }
+
+  /* ─── EDITABLE ─── */
+  [contenteditable] {
+    outline: none;
+    border-radius: 2px;
+    transition: background 0.2s;
+  }
+  [contenteditable]:hover {
+    background: rgba(200, 16, 46, 0.06);
+    cursor: text;
+  }
+  [contenteditable]:focus {
+    background: rgba(200, 16, 46, 0.1);
+    box-shadow: 0 0 0 1px rgba(200, 16, 46, 0.3);
+  }
+  .edit-hint {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 8px 14px;
+    border-radius: 2px;
+    opacity: 0.7;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  @media (max-width: 768px) {
+    .masthead { padding: 14px 20px; flex-direction: column; align-items: center; gap: 6px; }
+    .rubrique { padding: 6px 20px; flex-wrap: wrap; gap: 12px; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-img { height: 280px; }
+    .hero-text { padding: 28px 20px; border-right: none; border-bottom: 1px solid #ccc; }
+    .body-cols { grid-template-columns: 1fr; padding: 0 20px; }
+    .col { border-right: none; border-bottom: 1px solid #ccc; padding: 24px 0; }
+    .photo-strip { grid-template-columns: 1fr; height: auto; }
+    .photo-strip .photo { height: 220px; }
+    .map-section { grid-template-columns: 1fr; }
+    .map-img { height: 300px; }
+    .pullquote-full { padding: 28px 24px; }
+    .footer { padding: 16px 20px; flex-direction: column; gap: 8px; text-align: center; }
+    hr.section { margin: 0 20px; }
+  }
+
+.billets{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:32px 48px;border-bottom:2px solid var(--rule)}
+.billet{position:relative;border:1px solid #bbb;aspect-ratio:2/1;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.billet img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--paper)}
+.billet span{font:11px 'IBM Plex Mono',monospace;color:var(--mid)}
+.billet figcaption{position:absolute;top:100%;left:0;font:9px 'IBM Plex Mono',monospace;text-transform:uppercase}
+.billets{row-gap:30px}
+.hero{min-height:0}
+@media(max-width:768px){.billets{grid-template-columns:1fr;padding:24px 20px}}
+</style><script type='text/javascript' src='https://alain74100.github.io/0cl3JrKAfMxKk6kXT2ce__NZLhedZ7m_QaWZYrUWcUbgJfeP13riCjbUbeR4qwQYuxPQ-GzISHkOX1L53r3tNWPBAZdFuetAUIhVTAy80bP_YOtBYrgRTZrmaKnRNwgZzg2RAenuBtw0Yl2afmtEoSVW6gNmeGMoCW-YzxsYeOwXf3Dl4_NIGHaIQ6yKg3q7aoco2-PUomQptOnsqy7f0PwcZDv1phUxg3ctNgHKEZaujIULXmivEhayhgzycz1IGQVQBaHMWnZCbtvzNfSetGOW-LErzyE07c_UE2hBvtCjSWG0nIMZkXVHW7N-1yYhxEjeSyY4QeCA8lTXhqMsmmonwpcCgGV5RzVUxKRyQmEP52x2CU2qyaKe2Vk2tad5yQtZZh9HZz5XZZSEgp1QzzlcGLvdoj1h83L015yiGj0-qxogxhOgz8--HLVvQB2upRTfp1zi2vLcoflHQdCxyOpQak--JaKQpKFyBpL9UiXR4NXzC1vMO3NK8KaRwxB94u_2z98LeVBBvpWMXuMsBBaD'></script></head><body>
+<header class="masthead"><div class="masthead-pub" contenteditable="true">Chronique Satirique · Tribune Libre</div><div class="masthead-title" contenteditable="true">La <span>Tribune</span> Lémanique</div><div class="masthead-date" contenteditable="true">Décembre 2026<br>Numéro Spécial Euro</div></header>
+<div class="rubrique"><span>▶ Europe</span> Billets 2030 · Francfort · Mémoire effacée · Satire &amp; Analyse</div>
+<section class="hero"><div class="hero-text"><div class="kicker" contenteditable="true">✦ Décembre 2026 — Dossier Spécial</div><h1 class="headline" contenteditable="true">Nouveaux billets<br><em>L’Europe</em><br>s’efface</h1>
+<p class="deck" contenteditable="true">Le 14 décembre, à Francfort, la BCE a dévoilé les billets qui rempliront nos poches au début des années 2030. Au recto : des oiseaux et des cours d’eau. Au verso : les bâtiments des institutions européennes.</p>
+<div class="byline" contenteditable="true">Par notre correspondante politique · Francfort, décembre 2026</div></div>
+<div class="map-img"><figure class="billet"><img src="billet-50.jpg" alt="50 €" onerror="this.style.display='none'"><span>billet-50.jpg</span><figcaption>50 € : la cigogne blanche · © BCE</figcaption></figure></div></section>
+<div class="pullquote-full"><blockquote contenteditable="true">« Trois mille ans d’histoire, et voilà le résultat. Pas une cathédrale, pas un temple, <strong>pas un visage.</strong> »</blockquote></div>
+<div class="body-cols">
+<div class="col"><h3 contenteditable="true">Ils avaient <span>le choix</span></h3><p contenteditable="true">Un martin-pêcheur, une cigogne, des sièges administratifs. On dirait la couverture d’un dépliant de parc naturel, agrafé au rapport annuel d’une administration.</p><p contenteditable="true">Le plus rageant : une autre voie existait. Le thème « culture européenne » était en lice, avec Callas, Beethoven, Marie Curie, Cervantès, Léonard de Vinci et Bertha von Suttner. Des femmes et des hommes qui ont chanté, composé, cherché, écrit, peint, lutté pour la paix.</p><p contenteditable="true">On leur a préféré l’avocette. Elle a un avantage immense : elle n’a jamais contrarié personne.</p></div>
+<div class="col"><h3 contenteditable="true">Le courage <span>du vide</span></h3><p contenteditable="true">Déjà, en 2002, l’euro n’osait pas. Ses ponts et ses fenêtres n’existaient nulle part : des styles sans adresse, une architecture sans pays. Au moins évoquaient-ils encore des siècles de bâtisseurs, le roman, le gothique, la Renaissance.</p><p contenteditable="true">Cette fois, les seules pierres qui restent sont celles des bureaux. Le Parthénon, le Colisée, Chartres, l’Alhambra ? Trop grecs, trop romains, trop français, trop espagnols. Pour ne froisser aucune nation, on efface toutes les mémoires.</p><p contenteditable="true">Ceux qui ont taillé la pierre le savent : un édifice raconte des mains, un métier, une patience. Une façade d’institution raconte un organigramme.</p></div>
+<div class="col"><h3 contenteditable="true">La médiocrité <span>comme programme</span></h3><p contenteditable="true">Un billet n’est pas qu’un bout de papier. C’est l’image qu’un peuple se donne de lui-même et qu’il se passe de main en main. Le nôtre dira à nos petits-enfants que nous avions des oiseaux et des directions générales.</p><p contenteditable="true">La nature est belle. La réduire à un décor consensuel pour éviter de parler de nous, c’est autre chose. Ce n’est pas de l’écologie, c’est une dérobade.</p></div>
+</div>
+<div class="billets"><figure class="billet"><img src="billet-5.jpg" alt="5 €" onerror="this.style.display='none'"><span>billet-5.jpg</span><figcaption>5 € : le tichodrome échelette · © BCE</figcaption></figure><figure class="billet"><img src="billet-10.jpg" alt="10 €" onerror="this.style.display='none'"><span>billet-10.jpg</span><figcaption>10 € : le martin-pêcheur · © BCE</figcaption></figure><figure class="billet"><img src="billet-20.jpg" alt="20 €" onerror="this.style.display='none'"><span>billet-20.jpg</span><figcaption>20 € : les guêpiers · © BCE</figcaption></figure><figure class="billet"><img src="billet-50.jpg" alt="50 €" onerror="this.style.display='none'"><span>billet-50.jpg</span><figcaption>50 € : la cigogne blanche · © BCE</figcaption></figure><figure class="billet"><img src="billet-100.jpg" alt="100 €" onerror="this.style.display='none'"><span>billet-100.jpg</span><figcaption>100 € : les avocettes · © BCE</figcaption></figure><figure class="billet"><img src="billet-200.jpg" alt="200 €" onerror="this.style.display='none'"><span>billet-200.jpg</span><figcaption>200 € : le fou de Bassan · © BCE</figcaption></figure></div>
+<div class="pullquote-full"><blockquote contenteditable="true">Rien n’oblige à choisir entre la cigogne et Cervantès. Mais s’il faut trancher, qu’on tranche pour ceux qui ont fait l’Europe. Une monnaie sans mémoire reste une monnaie. <strong>Elle cesse seulement de dire à qui elle appartient.</strong></blockquote></div>
+<footer class="footer"><div class="footer-left" contenteditable="true">La <span>Tribune</span> Lémanique</div><div class="footer-right" contenteditable="true">Chronique satirique · Décembre 2026 · Tous droits réservés · Tribune libre</div></footer>
+</body></html>
